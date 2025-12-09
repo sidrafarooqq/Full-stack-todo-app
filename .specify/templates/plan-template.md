@@ -12,26 +12,31 @@
 ## Technical Context
 
 <!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
+  NOTE: This section is pre-filled based on the project constitution.
+  Verify these details against the feature requirements.
 -->
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: TypeScript (Frontend), Python (Backend)
+**Primary Dependencies**: Next.js, Tailwind CSS, Better Auth (Frontend); FastAPI, SQLModel (Backend)
+**Storage**: Neon Serverless PostgreSQL
+**Testing**: [e.g., Jest, Pytest or NEEDS CLARIFICATION]
+**Target Platform**: Vercel (Frontend), Render/Railway (Backend)
+**Project Type**: Web Application (Monorepo)
+**Performance Goals**: [domain-specific, e.g., <200ms p95 response time or NEEDS CLARIFICATION]
+**Constraints**: [e.g., Stateless authentication, RESTful APIs or NEEDS CLARIFICATION]
+**Scale/Scope**: [e.g., 10k users or NEEDS CLARIFICATION]
 
 ## Constitution Check
 
-*GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
+*GATE: Must pass before proceeding. The plan must adhere to these principles.*
 
-[Gates determined based on constitution file]
+- [ ] **I. Architecture**: Does the plan conform to the monorepo structure (`/frontend`, `/backend`, `/specs`) and specified tech stack (Next.js, FastAPI, Neon)?
+- [ ] **II. Coding Standards**: Does the plan promote clean, modular architecture and RESTful patterns?
+- [ ] **III. Security**: Does the plan incorporate JWT-based authentication and user-scoped data access for all task-related operations?
+- [ ] **IV. Database**: Does the proposed data model align with the `users` and `tasks` table schema guidelines?
+- [ ] **V. UI/UX**: Does the plan account for a responsive, mobile-first design with clear loading/error states?
+- [ ] **VI. Workflow**: Is this plan part of the mandated `Specs -> Plan -> Tasks -> Implement` workflow?
+- [ ] **VII. Deployment**: Does the plan consider the deployment targets (Vercel, Render/Railway, Neon) and environment variable documentation?
 
 ## Project Structure
 
@@ -49,26 +54,11 @@ specs/[###-feature]/
 
 ### Source Code (repository root)
 <!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
+  NOTE: The project structure is defined by the constitution.
+  Expand the tree below with the specific files and directories for this feature.
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
-
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
 backend/
 ├── src/
 │   ├── models/
@@ -82,17 +72,9 @@ frontend/
 │   ├── pages/
 │   └── services/
 └── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: The project follows the web application monorepo structure as mandated by the constitution. This plan will add feature-specific modules and components within this existing structure.
 
 ## Complexity Tracking
 
