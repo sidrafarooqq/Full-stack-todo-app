@@ -1,18 +1,18 @@
 "use client";
 
-import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 
 export default function HomePage() {
-  const router = useRouter();
-
+  // The AuthGuard in layout.tsx will handle the actual redirect.
+  // This page will only render briefly before the redirect.
   useEffect(() => {
-    router.replace('/signin');
-  }, [router]);
+    // Optional: Log if this page is unexpectedly rendered
+    console.log("HomePage rendered, AuthGuard should redirect.");
+  }, []);
 
   return (
     <div className="flex justify-center items-center h-screen">
-      <p>Redirecting to sign in...</p>
+      <p>Loading application...</p>
     </div>
   );
 }
