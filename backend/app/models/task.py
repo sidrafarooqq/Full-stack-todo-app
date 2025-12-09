@@ -10,6 +10,3 @@ class Task(SQLModel, table=True):
     
     owner_id: Optional[int] = Field(default=None, foreign_key="user.id")
     owner: Optional[User] = Relationship(back_populates="tasks")
-
-# Add the relationship to the User model
-User.tasks = Relationship(back_populates="owner", sa_relationship_kwargs={"cascade": "all, delete-orphan"})

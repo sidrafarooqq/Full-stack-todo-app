@@ -17,6 +17,8 @@ build/
 .env.development.local
 .env.test.local
 .env.production.local
+frontend/next-env.d.ts
+frontend/package-lock.json
 
 # Universal
 .DS_Store

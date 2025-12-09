@@ -6,4 +6,4 @@ class User(SQLModel, table=True):
     username: str = Field(index=True, unique=True)
     hashed_password: str
     
-    tasks: List["Task"] = Relationship(back_populates="owner")
+    tasks: List["Task"] = Relationship(back_populates="owner", sa_relationship_kwargs={"cascade": "all, delete-orphan"})
