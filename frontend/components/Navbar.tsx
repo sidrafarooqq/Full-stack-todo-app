@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation"; // Import useRouter
 import { logout, getUser } from "@/lib/auth";
 import { useState, useEffect } from "react";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter(); // Initialize useRouter
   const [user, setUser] = useState<{ sub: string } | null>(null);
 
   useEffect(() => {
@@ -13,7 +14,8 @@ export default function Navbar() {
   }, [pathname]); // Re-check user on route change
 
   const handleLogout = () => {
-    logout();
+    logout(); // This clears the token
+    router.push("/signin"); // Redirect using Next.js router
   };
 
   return (
