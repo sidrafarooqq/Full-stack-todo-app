@@ -3,17 +3,19 @@ import { jwtDecode } from "jwt-decode";
 
 const TOKEN_KEY = "token";
 
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 export const login = async (username: string, password: string) => {
   const params = new URLSearchParams();
   params.append("username", username);
   params.append("password", password);
 
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/token`, {
+  const response = await fetch(`${BASE_URL}/api/auth/login`, {
     method: "POST",
     headers: {
       "Content-Type": "application/x-www-form-urlencoded",
     },
-    body: params,
+    body: params.toString(),
   });
 
   if (!response.ok) {
@@ -38,7 +40,7 @@ export const getToken = (): string | null => {
   return localStorage.getItem(TOKEN_KEY);
 };
 
-export const getUser = (): { sub: string } | null => {
+export const getUser = (): any | null => {
   const token = getToken();
   if (!token) {
     return null;

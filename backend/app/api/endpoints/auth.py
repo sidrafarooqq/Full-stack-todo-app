@@ -11,18 +11,32 @@ from app.schemas.user import Token
 
 router = APIRouter()
 
-@router.post("/token", response_model=Token)
+@router.post("/login", response_model=Token)
 def login_for_access_token(
     session: Session = Depends(get_session),
     form_data: OAuth2PasswordRequestForm = Depends()
 ):
+    print(f"--- Login attempt for username: {form_data.username} ---")
     user = session.exec(select(User).where(User.username == form_data.username)).first()
-    if not user or not verify_password(form_data.password, user.hashed_password):
+
+    if not user:
+        print("--- User not found in database ---")
         raise HTTPException(
             status_code=401,
             detail="Incorrect username or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    
+    print("--- User found in database. Verifying password... ---")
+    if not verify_password(form_data.password, user.hashed_password):
+        print("--- Password verification failed ---")
+        raise HTTPException(
+            status_code=401,
+            detail="Incorrect username or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    
+    print("--- Password verified. Creating access token. ---")
     access_token_expires = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
     access_token = create_access_token(
         data={"sub": user.username}, expires_delta=access_token_expires

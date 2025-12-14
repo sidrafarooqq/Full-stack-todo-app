@@ -9,7 +9,7 @@ from app.db import get_session
 from app.models.user import User
 from app.schemas.user import TokenData
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/token")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
 def get_current_user(
     session: Session = Depends(get_session), token: str = Depends(oauth2_scheme)

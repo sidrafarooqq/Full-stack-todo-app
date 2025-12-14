@@ -1,8 +1,10 @@
 from sqlmodel import create_engine, Session, SQLModel
 from app.core.config import settings
-from sqlalchemy import create_engine
 
 
+# Use sqlmodel.create_engine (avoid importing sqlalchemy.create_engine which
+# would shadow the sqlmodel version). sqlmodel's create_engine configures
+# the engine correctly for SQLModel/SQLAlchemy usage in this project.
 engine = create_engine(settings.DATABASE_URL, echo=True)
 
 def init_db():

@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 interface RequestOptions {
   method?: string;
@@ -27,14 +27,14 @@ const apiClient = async (endpoint: string, options: RequestOptions = {}) => {
   }
 
   try {
-    const response = await fetch(`${API_URL}${endpoint}`, config);
+    const response = await fetch(`${BASE_URL}/api${endpoint}`, config);
     if (!response.ok) {
       const errorData = await response.json();
       throw new Error(errorData.detail || "Something went wrong");
     }
     return response.json();
   } catch (error) {
-    console.error("API client error:", error);
+    console.error("API call failed:", error);
     throw error;
   }
 };
